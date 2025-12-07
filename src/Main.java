@@ -2,96 +2,60 @@ import java.time.LocalDate;
 
 public class Main {
     public static void main(String[] args) {
-
         // Task 1
-        System.out.println("==TASK 1 and TASK 2==");
-        int clientOS = 1;
-        //Заменил имена переменных.
-        boolean hasIOS = (clientOS == 0);
-        boolean hasAndroid = (clientOS == 1);
-        // Task 2
-        int clientDeviceYear = 2016;
-
-        if (clientDeviceYear < 2015 && hasIOS) {
-            System.out.println("Установите облегченную версию приложения для iOS по ссылке");
-        } else if (clientDeviceYear < 2015 && hasAndroid) {
-            System.out.println("Установите облегченную версию приложения для Android по ссылке");
-        } else if (clientDeviceYear >= 2015 && hasIOS) {
-            System.out.println("Установите версию приложения для iOS по ссылке");
-        } else if (clientDeviceYear >= 2015 && hasAndroid) {
-            System.out.println("Установите версию приложения для Android по ссылке");
+        for (int i = 1; i <= 10; i++) {
+            System.out.println(i);
+        }
+        //Task 2
+        for (int i = 10; i >= 1; i--) {
+            System.out.println(i);
         }
 
         //Task 3
-        System.out.println("==TASK 3==");
-        int year = 2021;
-        int beginningOfTheLeapYear = 1584;
-        int resultYears = year - beginningOfTheLeapYear; // Добавил переменную, что бы меньше писать.
-        if (resultYears % 4 == 0 && resultYears % 100 != 0) {
-            System.out.println("Год високосный!");
-            System.out.println("Почему так: С начала отсчёта "
-                    + beginningOfTheLeapYear + " года, прошло "
-                    + resultYears + " года(лет). Следовательно "
-                    + resultYears + " % 4 = 0, но не делится без остатка на 100.");
-        } else if (resultYears % 400 == 0) {
-            System.out.println("Год високосный.");
-            System.out.println("Почему так: С начала отсчёта "
-                    + beginningOfTheLeapYear + " года, прошло "
-                    + resultYears + " года(лет). Следовательно "
-                    + resultYears + " % 400 = 0.");
-        } else if (resultYears % 100 == 0) {
-            System.out.println("Год не високосный.");
-            System.out.println("Почему так: С начала отсчёта "
-                    + beginningOfTheLeapYear + " года, прошло "
-                    + resultYears + " года(лет). Следовательно "
-                    + resultYears + " % 100 = 0.");
-        } else {
-            System.out.println("Год не високосный.");
-            System.out.println("Почему так: С начала отсчёта "
-                    + beginningOfTheLeapYear + " года, прошло "
-                    + resultYears + " года(лет). Следовательно "
-                    + resultYears + " % 4 не делится без остатка, так же "
-                    + resultYears + " % 400 не делиться без остатка.");
+        for (int i = 0; i <= 17; i += 2) {
+            System.out.println(i);
         }
         //Task 4
-        System.out.println("==TASK 4==");
-        int deliveryDistance = 95;
-        int countDays = 1;
-        if (deliveryDistance < 20) {
-            System.out.println("Потребуется дней: " + countDays + " срок доставки.");
-        } else if (deliveryDistance >= 20 && deliveryDistance < 60) {
-            System.out.println("Потребуется дней: " + (countDays + 1) + " срок доставки.");
-        } else if (deliveryDistance >= 60 && deliveryDistance < 100) {
-            System.out.println("Потребуется дней: " + (countDays + 2) + " срок доставки.");
-        } else {
-            System.out.println("Доставки нет");
+        for (int i = 10; i >= -10; i--) {
+            System.out.println(i);
         }
         //TASK 5
-        System.out.println("==TASK 5==");
-        int monthNumber = 12;
-        switch (monthNumber) {
-            case 12:
-            case 1:
-            case 2:
-                System.out.println("Зима");
-                break;
-            case 3:
-            case 4:
-            case 5:
-                System.out.println("Весна");
-                break;
-            case 6:
-            case 7:
-            case 8:
-                System.out.println("Лето");
-                break;
-            case 9:
-            case 10:
-            case 11:
-                System.out.println("Осень");
-                break;
-            default:
-                System.out.println("Номер месяца больше 12");
+        for (int i = 1904; i <= 2096; i += 4) {
+            System.out.println(i + " год является високосным");
+        }
+        //TASK 6
+        for (int i = 7; i <= 98; i += 7) {
+            System.out.println(i);
+        }
+        //TASK 7
+        int total = 1;
+        for (int i = 0; i < 10; i++) {
+            System.out.println(total);
+            total *= 2;
+        }
+        //TASK 8
+        int cashSavings = 29000;
+        int jar = 0;
+        for (int i = 1; i <= 12; i++) {
+            jar = jar + cashSavings;
+            System.out.println("Месяц " + i + ", сумма накоплений равна " + jar + " рублей");
+        }
+
+        //TASK 9
+        int cashSavingsInTheBank = 29000;
+        int bank = 0;
+        for (int i = 1; i <= 12; i++) {
+            bank = bank + cashSavingsInTheBank;
+            System.out.println("Месяц " + i + ", сумма накоплений равна " + bank + " рублей");
+            cashSavingsInTheBank = cashSavingsInTheBank + (cashSavingsInTheBank / 100);
+        }
+
+        //TASK 10
+        int count = 2;
+        int result;
+        for (int i = 1; i <= 10; i++) {
+            result = count * i;
+            System.out.println(count + "*" + i + "=" + result);
         }
     }
 }
