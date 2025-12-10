@@ -26,13 +26,14 @@ public class Main {
 
         //Task 2
         // second version app with 'FOR'
-
-//        for (; distanceCovered <= marathonDistance; distanceCovered++) {
-//            if (distanceCovered % 500 == 0) {
-//                int remainingDistance = marathonDistance - distanceCovered;
-//                System.out.println("Держитесь! Осталось " + remainingDistance + " метров");
-//            }
-//        }
+        int changedMarathonDistance = 42195;
+        int changedDistanceCovered = 0;
+        for (; changedDistanceCovered <= changedMarathonDistance; changedDistanceCovered++) {
+            if (changedDistanceCovered % 500 == 0) {
+                int remainingDistance = changedMarathonDistance - changedDistanceCovered;
+                System.out.println("Держитесь! Осталось " + remainingDistance + " метров");
+            }
+        }
 
         //Task 3
         //first version app with 'while'
@@ -47,30 +48,30 @@ public class Main {
             driverBudget -= dailyParkingFee;
             daysForParking++;
             if (driverBudget < dailyParkingFee) {
-                System.out.println(daysForParking);
+                System.out.println( daysForParking);
                 break;
             }
         }
         //Task 3
-        //second version app with 'FOR'
-//        for (; driverBudget != 0; daysForParking++) {
-//            if (daysForParking % 5 == 0) {
-//                continue;
-//            }
-//            driverBudget -= dailyParkingFee;
-//            if (driverBudget < dailyParkingFee) {
-//                System.out.println(daysForParking);
-//                break;
-//            }
-//        }
+//        second version app with 'FOR'
+        for (; driverBudget != 0; daysForParking++) {
+            if (daysForParking % 5 == 0) {
+                continue;
+            }
+            driverBudget -= dailyParkingFee;
+            if (driverBudget < dailyParkingFee) {
+                System.out.println(daysForParking);
+                break;
+            }
+        }
 
         //Task 4
-        int month = 0;
-        int total = 0;
         int monthOfInterestAccrual = 6;
         int interestRate = 7;
         int depositAmount = 15000;
         int plannedAmount = 12_000_000;
+        int month = 0;
+        int total = 0;
         while (true) {
             if (month % monthOfInterestAccrual == 0 && month > 1) {
                 total = total + ((total * interestRate) / 100);
