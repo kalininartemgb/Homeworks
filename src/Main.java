@@ -2,60 +2,109 @@ import java.time.LocalDate;
 
 public class Main {
     public static void main(String[] args) {
-        // Task 1
-        for (int i = 1; i <= 10; i++) {
-            System.out.println(i);
+        //Task 1
+        int firstFriday = 7;
+        for (; firstFriday <= 31; firstFriday++) {
+            if (firstFriday % 7 == 0) {
+                System.out.println("Сегодня пятница," + firstFriday + "-e число. Необходимо подготовить отчёт");
+            }
         }
         //Task 2
-        for (int i = 10; i >= 1; i--) {
-            System.out.println(i);
-        }
+        // first version app with 'do while'
+        // Чётких правил не было по реализации 2-х версий в одном классе, решил оставить переменные,
+        // что бы их не переиспользовать версию 2 закоментил.
+
+        int marathonDistance = 42195;
+        int distanceCovered = 0;
+        do {
+            if (distanceCovered % 500 == 0) {
+                int remainingDistance = marathonDistance - distanceCovered;
+                System.out.println("Держитесь! Осталось " + remainingDistance + " метров");
+            }
+            distanceCovered++;
+        } while (distanceCovered <= marathonDistance);
+
+        //Task 2
+        // second version app with 'FOR'
+
+//        for (; distanceCovered <= marathonDistance; distanceCovered++) {
+//            if (distanceCovered % 500 == 0) {
+//                int remainingDistance = marathonDistance - distanceCovered;
+//                System.out.println("Держитесь! Осталось " + remainingDistance + " метров");
+//            }
+//        }
 
         //Task 3
-        for (int i = 0; i <= 17; i += 2) {
-            System.out.println(i);
+        //first version app with 'while'
+        int daysForParking = 0;
+        int driverBudget = 1000;
+        int dailyParkingFee = 100;
+        while (true) {
+            if (daysForParking % 5 == 0 && daysForParking > 1) {
+                daysForParking++;
+                continue;
+            }
+            driverBudget -= dailyParkingFee;
+            daysForParking++;
+            if (driverBudget < dailyParkingFee) {
+                System.out.println(daysForParking);
+                break;
+            }
         }
+        //Task 3
+        //second version app with 'FOR'
+//        for (; driverBudget != 0; daysForParking++) {
+//            if (daysForParking % 5 == 0) {
+//                continue;
+//            }
+//            driverBudget -= dailyParkingFee;
+//            if (driverBudget < dailyParkingFee) {
+//                System.out.println(daysForParking);
+//                break;
+//            }
+//        }
+
         //Task 4
-        for (int i = 10; i >= -10; i--) {
-            System.out.println(i);
-        }
-        //TASK 5
-        for (int i = 1904; i <= 2096; i += 4) {
-            System.out.println(i + " год является високосным");
-        }
-        //TASK 6
-        for (int i = 7; i <= 98; i += 7) {
-            System.out.println(i);
-        }
-        //TASK 7
-        int total = 1;
-        for (int i = 0; i < 10; i++) {
-            System.out.println(total);
-            total *= 2;
-        }
-        //TASK 8
-        int cashSavings = 29000;
-        int jar = 0;
-        for (int i = 1; i <= 12; i++) {
-            jar = jar + cashSavings;
-            System.out.println("Месяц " + i + ", сумма накоплений равна " + jar + " рублей");
+        int month = 0;
+        int total = 0;
+        int monthOfInterestAccrual = 6;
+        int interestRate = 7;
+        int depositAmount = 15000;
+        int plannedAmount = 12_000_000;
+        while (true) {
+            if (month % monthOfInterestAccrual == 0 && month > 1) {
+                total = total + ((total * interestRate) / 100);
+            }
+            month++;
+            total = total + depositAmount;
+            System.out.println(month + " " + total);
+            if (total >= plannedAmount) {
+                break;
+            }
         }
 
-        //TASK 9
-        int cashSavingsInTheBank = 29000;
-        int bank = 0;
-        for (int i = 1; i <= 12; i++) {
-            bank = bank + cashSavingsInTheBank;
-            System.out.println("Месяц " + i + ", сумма накоплений равна " + bank + " рублей");
-            cashSavingsInTheBank = cashSavingsInTheBank + (cashSavingsInTheBank / 100);
+        //Task 5
+        int charge = 60;
+        int minute = 0;
+        int overheats = 0;
+        while (charge < 100) {
+            minute++;
+            if (minute % 10 == 0 && overheats <= 3) {
+                overheats++;
+                System.out.println("Перегрев");
+                minute += 2;
+                continue;
+            }
+            charge += 2;
+            if (overheats == 3) {
+                System.out.println("Зарядка прекращена. Текущий заряд: " + charge + "%");
+                break;
+            }
+            if (charge == 100) {
+                System.out.println("Время зарядки составило " + minute + " минут");
+            }
+
         }
 
-        //TASK 10
-        int count = 2;
-        int result;
-        for (int i = 1; i <= 10; i++) {
-            result = count * i;
-            System.out.println(count + "*" + i + "=" + result);
-        }
     }
 }
