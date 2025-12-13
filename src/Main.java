@@ -3,7 +3,7 @@ import java.util.Collections;
 
 public class Main {
     public static void main(String[] args) {
-        //Task 1
+//Task 1
         //Использовал классы-обёртки, что бы проще было выполнить 3е задание.
         Integer[] arrayInt = new Integer[]{1, 2, 3};
         Double[] arrayDouble = {1.57, 7.654, 9.986};
