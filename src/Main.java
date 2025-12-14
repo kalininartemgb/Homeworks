@@ -15,22 +15,32 @@ public class Main {
         //Task 3
 
         for (int i = arrayInt.length - 1; i >= 0; i--) {
-            System.out.println(arrayInt[i]);
+            System.out.print(arrayInt[i]);
+            if (i > 0) {
+                System.out.print(", ");
+            } else if (i == 0) {
+                System.out.println("");
+            }
+
         }
-        for (double i = arrayDouble.length - 1; i >= 0.0; i--) {
-            System.out.println(arrayDouble[(int)i]);
+        for (int i = arrayDouble.length - 1; i >= 0.0; i--) {
+            System.out.print(arrayDouble[i]);
+            if (i > 0) {
+                System.out.print(", ");
+            } else if (i == 0) {
+                System.out.println("");
+            }
+
         }
         for (int i = arrayRandom.length - 1; i >= 0; i--) {
-            System.out.println(arrayRandom[i]);
+            System.out.print(arrayRandom[i]);
+            if (i > 0) {
+                System.out.print(", ");
+            } else if (i == 0) {
+                System.out.println("");
+            }
         }
-//        Arrays.sort(arrayInt, Collections.reverseOrder());
-//        System.out.println(Arrays.toString(arrayInt));
-//        Arrays.sort(arrayDouble, Collections.reverseOrder());
-//        System.out.println(Arrays.toString(arrayDouble));
-//        Arrays.sort(arrayRandom, Collections.reverseOrder());
-//        System.out.println(Arrays.toString(arrayRandom));
         //Task 4
-
         //Сейчас отрабатывает с перевёрнутыми массивами, это же не критично,
         // выполнил в соответствии с условием, работает с любым целочисленным массивом.
         // Но если надо, могу обратно привести к исходному. Но по условиям же проходит)))
